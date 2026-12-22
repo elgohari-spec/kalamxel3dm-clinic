@@ -1,0 +1,19 @@
+name: Deploy clinic site
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: write
+    steps:
+      - uses: actions/checkout@v6
+      - name: Deploy to Cloudflare Pages (kalamxel3dm-clinic)
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: 69416b5edc533f67aea409b42c8309d2
+          command: pages deploy site --project-name=kalamxel3dm-clinic --branch=main
