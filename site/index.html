@@ -479,9 +479,9 @@ const CASES=[
 document.getElementById('caseGrid').innerHTML=CASES.map((c,i)=>'<button type="button" data-k="'+i+'"><img loading="lazy" src="img/cases/'+c[0]+'.webp" alt="أشعة: '+c[1]+'"><span><b>'+c[1]+'</b>'+c[2]+'</span></button>').join('');
 document.getElementById('caseGrid').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const c=CASES[b.dataset.k];const lb=document.getElementById('lb');document.getElementById('lbi').src='img/cases/'+c[0]+'.webp';document.getElementById('lbi').alt='أشعة قبل وبعد: '+c[1];document.getElementById('lbc').textContent=c[1]+' · '+c[2];try{lb.showModal()}catch(_){lb.setAttribute('open','')}});
 const NOTES=[
- // [file in notes/, English title, Arabic title, pages, ready]
- ['01-femoral-neck-fractures.pdf','Femoral neck fractures','كسور عنق عظمة الفخذ',35,false],
- ['02-intertrochanteric-fractures.pdf','Intertrochanteric fractures','الكسور بين المدورين',29,false]
+ // [file in notes/ (from ortho-library/topics/public), English title, Arabic title, pages, ready]
+ ['femoral-neck-fractures-teaching-notes.pdf','Femoral neck fractures','كسور عنق عظمة الفخذ',35,true],
+ ['intertrochanteric-fractures-teaching-notes.pdf','Intertrochanteric fractures','الكسور بين المدورين',29,true]
 ];
 document.getElementById('noteList').innerHTML=NOTES.map(n=>'<article><b dir="ltr" style="text-align:start">'+n[1]+'</b><span>'+n[2]+'</span><small>PDF · '+n[3]+' صفحة</small>'+(n[4]?'<a class="btn solid" href="notes/'+n[0]+'" download>تحميل</a>':'<span class="btn" aria-disabled="true" style="opacity:.6;cursor:default">قريبًا</span>')+'</article>').join('');
 const TRIP=[
