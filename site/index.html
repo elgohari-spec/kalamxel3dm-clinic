@@ -139,6 +139,7 @@ nav a:hover,nav a:focus-visible{background:#ffffff26}
 .cases span{display:block;padding:4px 14px 14px;font-size:15px;line-height:1.5}
 .cases b{display:block;color:var(--aqua);font-size:13px;font-weight:600}
 .note-sm{color:var(--mute);font-size:14px;margin-top:14px}
+.notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-top:20px}.notes article{border:1px solid var(--line);border-radius:6px;padding:20px;display:flex;flex-direction:column;gap:8px}.notes b{font-size:18px}.notes small{color:var(--mute)}.notes .btn{align-self:flex-start;margin-top:auto}
 dialog{border:0;border-radius:6px;padding:12px;max-width:min(92vw,900px);max-height:92vh;background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:#031015d0}
 dialog img{display:block;max-width:100%;max-height:78vh;margin:auto}
@@ -195,7 +196,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <header id="hd"><div class="wrap">
 <a class="logo" href="#home"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M8 3c-2 0-3 2-2 4l3 4-3 4c-1 2 0 4 2 4s3-2 3-3h4c0 1 1 3 3 3s3-2 2-4l-3-4 3-4c1-2 0-4-2-4s-3 2-3 3h-4c0-1-1-3-3-3z" fill="none" stroke="#fff" stroke-width="1.6"/></svg>كلام في العضم</a>
-<nav aria-label="أقسام الموقع"><a href="#book">الحجز</a><a href="#cases">حالات</a><a href="#about">عن الدكتور</a><a href="#tv">الفيديوهات</a><a href="#faq">أسئلة</a><a href="#visit">العنوان</a></nav>
+<nav aria-label="أقسام الموقع"><a href="#book">الحجز</a><a href="#cases">حالات</a><a href="#about">عن الدكتور</a><a href="#tv">الفيديوهات</a><a href="#faq">أسئلة</a><a href="#surgeons">للجراحين</a><a href="#visit">العنوان</a></nav>
 <a class="pill" href="#book">احجز كشف</a>
 </div></header>
 
@@ -386,6 +387,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <p style="font-size:13px;color:#7f979f;margin-top:10px">أعداد المتابعين بالتقريب، ديسمبر 2026.</p>
 </div></section>
 
+<section class="band" id="surgeons"><div class="wrap">
+<span class="eyebrow">للجراحين وأطباء العظام</span>
+<h2>ملاحظات تعليمية للتحميل</h2>
+<p>ملخصات بالإنجليزي لزمايلنا الجراحين والنواب: المريض، والأشعة، والقرار، وخطوات العملية، والمتابعة، وأسئلة مراجعة. الملاحظات دي للتعليم بس، ومش بديل عن المراجع الأساسية ولا عن تقدير الجراح لكل حالة، ومش موجهة للمرضى.</p>
+<div class="notes" id="noteList"></div>
+</div></section>
 <section class="band soft" id="faq"><div class="wrap">
 <span class="eyebrow">أسئلة</span>
 <h2>أسئلة بتتكرر</h2>
@@ -471,6 +478,12 @@ const CASES=[
 ];
 document.getElementById('caseGrid').innerHTML=CASES.map((c,i)=>'<button type="button" data-k="'+i+'"><img loading="lazy" src="img/cases/'+c[0]+'.webp" alt="أشعة: '+c[1]+'"><span><b>'+c[1]+'</b>'+c[2]+'</span></button>').join('');
 document.getElementById('caseGrid').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const c=CASES[b.dataset.k];const lb=document.getElementById('lb');document.getElementById('lbi').src='img/cases/'+c[0]+'.webp';document.getElementById('lbi').alt='أشعة قبل وبعد: '+c[1];document.getElementById('lbc').textContent=c[1]+' · '+c[2];try{lb.showModal()}catch(_){lb.setAttribute('open','')}});
+const NOTES=[
+ // [file in notes/, English title, Arabic title, pages, ready]
+ ['01-femoral-neck-fractures.pdf','Femoral neck fractures','كسور عنق عظمة الفخذ',35,false],
+ ['02-intertrochanteric-fractures.pdf','Intertrochanteric fractures','الكسور بين المدورين',29,false]
+];
+document.getElementById('noteList').innerHTML=NOTES.map(n=>'<article><b dir="ltr" style="text-align:start">'+n[1]+'</b><span>'+n[2]+'</span><small>PDF · '+n[3]+' صفحة</small>'+(n[4]?'<a class="btn solid" href="notes/'+n[0]+'" download>تحميل</a>':'<span class="btn" aria-disabled="true" style="opacity:.6;cursor:default">قريبًا</span>')+'</article>').join('');
 const TRIP=[
  ['2012','الإسماعيلية','تخرج من طب قناة السويس بتقدير جيد جداً مع مرتبة الشرف.','',['01-mbbch-suez-canal-2012']],
  ['2012','بياويستوك، بولندا','شهر تدريب في قسم العظام والإصابات بالمستشفى الجامعي.','',['15-ifmsa-exchange-poland-2012']],
