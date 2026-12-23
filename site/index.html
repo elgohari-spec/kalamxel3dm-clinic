@@ -313,7 +313,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <li>الدفع مقدّم، وتفاصيله بتوصلك على واتساب</li>
 <li>استشارة أونلاين 10 دولار (10 دقايق)</li>
 </ul>
-<div class="cta"><span class="btn" aria-disabled="true" style="opacity:.65;cursor:default">مش متاح حاليًا · Not available yet</span></div>
+<div class="cta"><a class="btn solid" href="https://cal.com/kalamxel3dm/online-abroad" target="_blank" rel="noopener">Book / احجز</a></div>
 </div>
 </div>
 <p class="note">الإلغاء قبل الميعاد بـ 24 ساعة: استرداد كامل. بعد كده أو التأخير أكتر من 10 دقايق: تأجيل مرة واحدة. لو حالتك احتاجت كشف في العيادة خلال أسبوعين، مبلغ الأونلاين بيتخصم منه. لو الدكتور لغى أو المكالمة ماتمتش: ميعاد جديد أو استرداد كامل، زي ما تحب. <a href="/privacy.html">إزاي بنتعامل مع بياناتك</a>.</p>
@@ -400,7 +400,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <details><summary>الاستشارة بكام وصالحة لإمتى؟</summary><p>الاستشارة 50 جنيه، وصلاحيتها من أسبوعين لشهر حسب الحالة، والدكتور هو اللي بيحدد.</p></details>
 <details><summary>ينفع أجي من غير حجز؟</summary><p>أيوه، الحجز المسبق والحضور المباشر الاتنين متاحين.</p></details>
 <details><summary>الكشف الأونلاين يغني عن الكشف في العيادة؟</summary><p>مش دايماً. لو حالتك محتاجة فحص، الدكتور هيطلب منك تيجي العيادة، ومبلغ الأونلاين بيتخصم لو خلال أسبوعين.</p></details>
-<details><summary>أنا برة مصر، أدفع إزاي؟</summary><p>الحجز من برة مصر واقف مؤقتًا. لما يرجع، الدفع هيكون مقدّم وتفاصيله هتوصلك على واتساب بعد الحجز، والسعر 40 دولار للكشف.</p></details>
+<details><summary>أنا برة مصر، أدفع إزاي؟</summary><p>الدفع مقدّم، وتفاصيله بتوصلك على واتساب بعد الحجز. سعر الكشف 40 دولار، والميعاد بيتأكد بعد الدفع.</p></details>
 <details><summary>فيه تغذية علاجية في العيادة؟</summary><p>أيوه، د. ياسمين الجوهري في نفس العيادة، بميعاد مسبق.</p></details>
 </div></section>
 
@@ -425,17 +425,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 // فيديوهات التلفزيون: رقم الفيديو على يوتيوب + العنوان
 const VIDEOS=[
- ['1Na6TW-4EQs','منظار الركبة بيتعمل إزاي؟'],
- ['8rW3ifcQCCQ','تغيير مفصل الركبة بيتعمل إزاي؟'],
- ['wG289Ouant4','جهاز الرنين المغناطيسي بيشتغل إزاي؟'],
- ['_5nLcuDz444','ليه الألم ممكن يفضل بعد فك الجبس؟'],
- ['nmvbBgoHLRc','هل اللبن بيساعد الكسر يلحم؟'],
  ['jXFTbIi35J4','كسر الكتف: إمتى ينفع من غير جراحة؟'],
- ['o-MsfPwd4-I','الصباع اللي بينزل لتحت (Mallet finger)'],
- ['tfxPhTDZSww','ليه ماتسحبش طفلك من إيده؟'],
  ['edDNj_3R02Q','ابنك بيعرج؟ ماتطنّشش'],
+ ['HJ3OMR_Vk3s','منظار الركبة والخشونة المتقدمة'],
+ ['Je-84DbnAxA','وجع رجلين الأطفال بالليل'],
+ ['SZAHHPOKlC8','المثبت الخارجي بيعمل إيه؟'],
+ ['bH0PGOmNxQQ','وقعة بسيطة على الرسغ ممكن تعمل إيه؟'],
  ['y8YY5wkZSAI','وجع الضهر بعد القيصرية: هل الإبرة السبب؟'],
- ['4Xmdpc6Eq7I','جهاز إليزاروف بيطوّل العظم إزاي؟']
+ ['qUsuIQxyOnM','كتفك ممكن يكون مظلوم'],
+ ['BTwEJK3lte0','صباعك بيعلق؟'],
+ ['jxMY3vVHBGU','غلطة بتنهي أحلام لاعيبة كتير'],
+ ['ewwu_JHNhEE','ماتقفش ورجلك منمّلة بعد القعدة الطويلة']
 ];
 const scr=document.getElementById('screen'),chan=document.getElementById('chan');
 chan.innerHTML=VIDEOS.map(([id,t],i)=>'<button type="button" data-v="'+i+'"><span>'+String(i+1).padStart(2,'0')+'</span>'+esc(t)+'</button>').join('');
