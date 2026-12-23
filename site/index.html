@@ -121,7 +121,7 @@ nav a:hover,nav a:focus-visible{background:#ffffff26}
 .stop b{display:block;font-size:13px;color:var(--sky1);font-weight:600}
 .stop h4{margin:0 0 4px;font-size:21px}
 .stop p{margin:0 0 8px;color:var(--mute);font-size:16px}
-.stop>img{width:130px;height:160px;object-fit:cover;border-radius:4px;box-shadow:0 10px 24px #0003}
+.pics{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.pics img{height:120px;width:auto;max-width:100%;border-radius:4px;box-shadow:0 6px 16px #0003}.stop>img{width:130px;height:160px;object-fit:cover;border-radius:4px;box-shadow:0 10px 24px #0003}
 .thumbs{display:flex;gap:8px;flex-wrap:wrap}
 .thumbs button{padding:0;border:0;background:none;cursor:zoom-in}
 .thumbs img{width:60px;height:80px;object-fit:cover;object-position:top;border-radius:3px;box-shadow:0 2px 8px #0003;background:#fff}
@@ -377,6 +377,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <div class="screen" id="screen"><div class="idle" id="idle"><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span><b>كلام في العضم</b><span>اضغط للتشغيل</span></div></div>
 <div class="chan" id="chan" aria-label="قائمة الفيديوهات"></div>
 </div>
+<p style="margin-top:14px">ولقاء تالت في برنامج "يوم جديد" على تليفزيون القنال: <a href="https://www.youtube.com/watch?v=kHzdhNy3D5M" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">اتفرج عليه على يوتيوب</a>.</p>
 <div class="socials">
 <a href="https://www.tiktok.com/@kalamxel3dm"><b>17.9K</b><span>تيك توك</span></a>
 <a href="https://facebook.com/KalamXel3dm"><b>14K</b><span>فيسبوك</span></a>
@@ -434,7 +435,9 @@ const VIDEOS=[
  ['qUsuIQxyOnM','كتفك ممكن يكون مظلوم'],
  ['BTwEJK3lte0','صباعك بيعلق؟'],
  ['jxMY3vVHBGU','غلطة بتنهي أحلام لاعيبة كتير'],
- ['ewwu_JHNhEE','ماتقفش ورجلك منمّلة بعد القعدة الطويلة']
+ ['ewwu_JHNhEE','ماتقفش ورجلك منمّلة بعد القعدة الطويلة'],
+ ['eb0agQVuoqI','لقاء على تليفزيون القنال: برنامج القنال اليوم (1)'],
+ ['OX3RvgDh2_Y','لقاء على تليفزيون القنال: برنامج القنال اليوم (2)']
 ];
 const scr=document.getElementById('screen'),chan=document.getElementById('chan');
 chan.innerHTML=VIDEOS.map(([id,t],i)=>'<button type="button" data-v="'+i+'"><span>'+String(i+1).padStart(2,'0')+'</span>'+esc(t)+'</button>').join('');
@@ -489,14 +492,14 @@ const TRIP=[
  ['2014','الإسماعيلية','بداية الشغل في مستشفى هيئة قناة السويس.','',[]],
  ['2014–2018','القاهرة','كورسات في الكسور والمناظير والأشعة، وتدريب الزمالة المصرية.','img/photo/03-egaa-arthroscopy-course.webp',['09-aotrauma-basic-2014','10-knee-arthroscopy-nasser-2017','11-shoulder-arthroscopy-ain-shams-2018']],
  ['2017','الإسماعيلية','ماجستير جراحة العظام من جامعة قناة السويس.','',['02-master-orthopedics-2017']],
- ['2019','برلين، ألمانيا','زمالة 8 أسابيع في تغيير مفاصل الفخذ والركبة بمستشفى شاريتيه الجامعي.','img/photo/01-charite-berlin-selfie.webp',['05-charite-berlin-fellowship-2019']],
+ ['2019','برلين، ألمانيا','زمالة 8 أسابيع في تغيير مفاصل الفخذ والركبة بمستشفى شاريتيه الجامعي.','img/photo/01-charite-berlin-selfie.webp',['05-charite-berlin-fellowship-2019'],['img/photo/06-germany-or-colleague-1.webp','img/photo/07-germany-or-colleague-2.webp']],
  ['2019','جامعة قناة السويس','حاضر في كورس إصابات الملاعب بجامعة قناة السويس.','img/photo/05-sports-course-2019.webp',[]],
  ['2021–2022','استشاري','الزمالة المصرية في جراحة العظام، وبعدها التسجيل كاستشاري في نقابة الأطباء.','img/photo/02-scrubs-selfie-berlin.webp',['03-egyptian-fellowship-2021','04-consultant-syndicate-2022']],
  ['2024','طب كرة القدم','خلّص دبلومة FIFA الأونلاين في طب كرة القدم.','',['06-fifa-diploma-football-medicine-2024']]
 ];
 const MORE=['2013 كورس جراحة ومناظير الكتف، جامعة طنطا','2013 كورس جراحة أورام العظام، جامعة قناة السويس','2014 كورس تخطيط تصحيح التشوهات، قصر العيني','2014 محاضرات الركبة، المعهد القومي للتدريب','2015 كورس الكتف، المعهد القومي للجهاز الحركي العصبي','2018 كورس إصابات أربطة الركبة المتعددة على الجثث','2018 كورس الكتف على الجثث، عين شمس','2018 كورس الرباط الصليبي، أسيوط','2018 كورس أساسيات تغيير مفصل الفخذ (ICJR)، القاهرة','2019 AOTrauma: الأشعة أثناء العمليات، برلين','2022 AOTrauma: المبادئ المتقدمة لعلاج الكسور، القاهرة','2022 دورة الإنعاش القلبي المتقدم (ALS)، الإسماعيلية'];
 const thumb=id=>'<button type="button" data-c="'+esc(id)+'" aria-label="'+esc(byId[id][2])+'"><img src="'+C+esc(id)+'.webp" alt="" loading="lazy"></button>';
-document.getElementById('trip').innerHTML=TRIP.map(([y,p,t,ph,cs])=>'<li class="rv"><span class="dot">'+esc(y.slice(-4))+'</span><div class="stop"><div><b>'+esc(y)+'</b><h4>'+esc(p)+'</h4><p>'+esc(t)+'</p><div class="thumbs">'+cs.map(thumb).join('')+'</div></div>'+(ph?'<img src="'+esc(ph)+'" alt="د. محمد، '+esc(p)+'" loading="lazy">':'')+'</div></li>').join('');
+document.getElementById('trip').innerHTML=TRIP.map(([y,p,t,ph,cs,ex])=>'<li class="rv"><span class="dot">'+esc(y.slice(-4))+'</span><div class="stop"><div><b>'+esc(y)+'</b><h4>'+esc(p)+'</h4><p>'+esc(t)+'</p><div class="thumbs">'+cs.map(thumb).join('')+'</div>'+(ex?'<div class="pics">'+ex.map(u=>'<img src="'+esc(u)+'" alt="د. محمد مع زميل جراح في ألمانيا" loading="lazy">').join('')+'</div>':'')+'</div>'+(ph?'<img src="'+esc(ph)+'" alt="د. محمد، '+esc(p)+'" loading="lazy">':'')+'</div></li>').join('');
 document.getElementById('certs').innerHTML=CERTS.map(([id,y,t])=>'<button type="button" class="rv" data-c="'+esc(id)+'"><img src="'+C+esc(id)+'.webp" alt="" loading="lazy"><b>'+esc(y)+'</b>'+esc(t)+'</button>').join('');
 document.getElementById('more').innerHTML=MORE.map(m=>'<li>'+esc(m)+'</li>').join('');
 const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbc=document.getElementById('lbc');
