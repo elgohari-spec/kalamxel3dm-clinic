@@ -139,6 +139,7 @@ nav a:hover,nav a:focus-visible{background:#ffffff26}
 .cases span{display:block;padding:4px 14px 14px;font-size:15px;line-height:1.5}
 .cases b{display:block;color:var(--aqua);font-size:13px;font-weight:600}
 .note-sm{color:var(--mute);font-size:14px;margin-top:14px}
+.rxs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:18px;margin-top:20px}.rxs article{background:light-dark(#fff,#0b3443);border-radius:6px;overflow:hidden;box-shadow:0 8px 22px #0002;display:flex;flex-direction:column}.rxs img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;display:block;cursor:zoom-in}.rxs .in{padding:14px 16px;display:flex;flex-direction:column;gap:10px;flex:1}.rxs .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}.rxs .btn{padding:8px 16px;font-size:15px}.rxs .empty{grid-column:1/-1;color:var(--mute)}
 .notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-top:20px}.notes article{border:1px solid var(--line);border-radius:6px;padding:20px;display:flex;flex-direction:column;gap:8px}.notes b{font-size:18px}.notes small{color:var(--mute)}.notes .btn{align-self:flex-start;margin-top:auto}
 dialog{border:0;border-radius:6px;padding:12px;max-width:min(92vw,900px);max-height:92vh;background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:#031015d0}
@@ -195,7 +196,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <header id="hd"><div class="wrap">
 <a class="logo" href="#home"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M8 3c-2 0-3 2-2 4l3 4-3 4c-1 2 0 4 2 4s3-2 3-3h4c0 1 1 3 3 3s3-2 2-4l-3-4 3-4c1-2 0-4-2-4s-3 2-3 3h-4c0-1-1-3-3-3z" fill="none" stroke="#fff" stroke-width="1.6"/></svg>كلام في العضم</a>
-<nav aria-label="أقسام الموقع"><a href="#book">الحجز</a><a href="#cases">حالات</a><a href="#about">عن الدكتور</a><a href="#tv">الفيديوهات</a><a href="#faq">أسئلة</a><a href="#surgeons">للجراحين</a><a href="#visit">العنوان</a></nav>
+<nav aria-label="أقسام الموقع"><a href="#book">الحجز</a><a href="#cases">حالات</a><a href="#about">عن الدكتور</a><a href="#tv">الفيديوهات</a><a href="#faq">أسئلة</a><a href="#rx">روشتات</a><a href="#surgeons">للجراحين</a><a href="#visit">العنوان</a></nav>
 <a class="pill" href="#book">احجز كشف</a>
 </div></header>
 
@@ -387,6 +388,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <p style="font-size:13px;color:#7f979f;margin-top:10px">أعداد المتابعين بالتقريب، ديسمبر 2026.</p>
 </div></section>
 
+<section class="band soft" id="rx"><div class="wrap">
+<span class="eyebrow">روشتات صحية</span>
+<h2>روشتات تنزلها وتشاركها</h2>
+<p>نصايح مكتوبة من د. محمد على صورة واحدة. نزّلها على موبايلك أو ابعتها لحد يهمك. دي نصايح عامة، ومش بديل عن الكشف.</p>
+<div class="rxs" id="rxList"></div>
+</div></section>
 <section class="band" id="surgeons"><div class="wrap">
 <span class="eyebrow">للجراحين وأطباء العظام</span>
 <h2>ملاحظات تعليمية للتحميل</h2>
@@ -480,6 +487,15 @@ const CASES=[
 ];
 document.getElementById('caseGrid').innerHTML=CASES.map((c,i)=>'<button type="button" data-k="'+i+'"><img loading="lazy" src="img/cases/'+c[0]+'.webp" alt="أشعة: '+c[1]+'"><span><b>'+c[1]+'</b>'+c[2]+'</span></button>').join('');
 document.getElementById('caseGrid').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const c=CASES[b.dataset.k];const lb=document.getElementById('lb');document.getElementById('lbi').src='img/cases/'+c[0]+'.webp';document.getElementById('lbi').alt='أشعة قبل وبعد: '+c[1];document.getElementById('lbc').textContent=c[1]+' · '+c[2];try{lb.showModal()}catch(_){lb.setAttribute('open','')}});
+const RX=[
+ // [image in img/rx/, title, shown] : shown=true only after Dr. approves the image
+ ['back-pain-home.jpg','روشتة صحية لست البيت: ضهرك',false]
+].filter(r=>r[2]);
+const rxEl=document.getElementById('rxList');
+rxEl.innerHTML=RX.length?RX.map(([f,t],i)=>'<article><a href="img/rx/'+f+'" target="_blank" rel="noopener"><img src="img/rx/'+f+'" alt="'+esc(t)+'" loading="lazy"></a><div class="in"><b>'+esc(t)+'</b><div class="acts"><a class="btn solid" href="img/rx/'+f+'" download>تحميل</a><button type="button" class="btn" data-rx="'+i+'">مشاركة</button></div></div></article>').join(''):'<p class="empty">أول روشتة نازلة قريب.</p>';
+rxEl.addEventListener('click',async e=>{const b=e.target.closest('[data-rx]');if(!b)return;const [f,t]=RX[+b.dataset.rx];const url=location.origin+'/img/rx/'+f;
+ try{const blob=await (await fetch(url)).blob();const file=new File([blob],f,{type:blob.type});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:t,text:t+' - د. محمد الجوهري\nhttps://kalamxel3dm.com/#rx'});return}}catch(err){if(err&&err.name==='AbortError')return}
+ window.open('https://wa.me/?text='+encodeURIComponent(t+' - د. محمد الجوهري '+url),'_blank','noopener')});
 const NOTES=[
  // [file in notes/ (from ortho-library/topics/public), English title, Arabic title, pages, ready]
  ['femoral-neck-fractures-teaching-notes.pdf','Femoral neck fractures','كسور عنق عظمة الفخذ',35,true],
