@@ -489,7 +489,7 @@ document.getElementById('caseGrid').innerHTML=CASES.map((c,i)=>'<button type="bu
 document.getElementById('caseGrid').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const c=CASES[b.dataset.k];const lb=document.getElementById('lb');document.getElementById('lbi').src='img/cases/'+c[0]+'.webp';document.getElementById('lbi').alt='أشعة قبل وبعد: '+c[1];document.getElementById('lbc').textContent=c[1]+' · '+c[2];try{lb.showModal()}catch(_){lb.setAttribute('open','')}});
 const RX=[
  // [image in img/rx/, title, shown] : shown=true only after Dr. approves the image
- ['back-pain-home.jpg','روشتة صحية لست البيت: ضهرك',false]
+ ['roshetta-back-pain.jpg','روشتة صحية لست البيت: ريّحي ضهرك',true]
 ].filter(r=>r[2]);
 const rxEl=document.getElementById('rxList');
 rxEl.innerHTML=RX.length?RX.map(([f,t],i)=>'<article><a href="img/rx/'+f+'" target="_blank" rel="noopener"><img src="img/rx/'+f+'" alt="'+esc(t)+'" loading="lazy"></a><div class="in"><b>'+esc(t)+'</b><div class="acts"><a class="btn solid" href="img/rx/'+f+'" download>تحميل</a><button type="button" class="btn" data-rx="'+i+'">مشاركة</button></div></div></article>').join(''):'<p class="empty">أول روشتة نازلة قريب.</p>';
