@@ -8,7 +8,7 @@
 <meta name="claude:search" content="Draft Arabic website for an orthopedic surgeon: clinic info, in-clinic and online video consultation booking for Egypt and abroad, a training timeline with certificates, and a TV-style player for the doctor's educational videos. Steel-blue gradient hero with a large cut-out portrait and outlined name, dark navy feature band, split photo sections. Similar to a modern doctor or physiotherapist landing page.">
 <meta name="description" content="د. محمد الجوهري، استشاري جراحة العظام والمفاصل والمناظير بالإسماعيلية. احجز كشف في العيادة أو كشف أونلاين من مصر أو من برة مصر.">
 <meta property="og:title" content="ملاحظات تعليمية مجانية للجراحين - د محمد الجوهري">
-<meta property="og:description" content="ملخصات بالإنجليزي للجراحين والنواب: كسور عنق الفخذ والكسور بين المدورين، والجاي أكتر.">
+<meta property="og:description" content="ملخصات بالإنجليزي للجراحين والنواب: فحص الكتف وكسور عظمة الفخذ، والجاي أكتر.">
 <meta property="og:type" content="website">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Physician","name":"د. محمد الجوهري","medicalSpecialty":"Orthopedic","description":"استشاري جراحة العظام والمفاصل والمناظير","telephone":"+20643144457","address":{"@type":"PostalAddress","streetAddress":"برج الماسة الإداري، الدور الأول، الممر، أمام قهوة المثلث","addressLocality":"الإسماعيلية","addressCountry":"EG"},"openingHours":["Sa 20:00-22:00","Su 20:00-22:00","Mo 20:00-22:00","Tu 20:00-22:00","Th 20:00-22:00"],"sameAs":["https://facebook.com/KalamXel3dm","https://www.youtube.com/@KalamXel3dm","https://www.tiktok.com/@kalamxel3dm"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -139,6 +139,7 @@ nav a:hover,nav a:focus-visible{background:#ffffff26}
 .cases span{display:block;padding:4px 14px 14px;font-size:15px;line-height:1.5}
 .cases b{display:block;color:var(--aqua);font-size:13px;font-weight:600}
 .note-sm{color:var(--mute);font-size:14px;margin-top:14px}
+.ntabs{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.ntabs button{font:inherit;font-size:16px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer}.ntabs button small{opacity:.7;font-size:13px}.ntabs button[aria-selected="true"]{background:#0b3443;color:#fff;border-color:#0b3443}.nsec{margin:26px 0 0;font-size:19px}
 .notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-top:20px}.notes article{border:1px solid var(--line);border-radius:6px;padding:20px;display:flex;flex-direction:column;gap:8px}.notes b{font-size:18px}.notes small{color:var(--mute)}.notes .btn{align-self:flex-start;margin-top:auto}
 dialog{border:0;border-radius:6px;padding:12px;max-width:min(92vw,900px);max-height:92vh;background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:#031015d0}
@@ -188,13 +189,24 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <main><section class="band" id="surgeons"><div class="wrap">
 <span class="eyebrow">للجراحين وأطباء العظام</span>
 <h2>ملاحظات تعليمية للتحميل</h2>
-<p>ملخصات بالإنجليزي لزمايلنا الجراحين والنواب: المريض، والأشعة، والقرار، وخطوات العملية، والمتابعة، وأسئلة مراجعة. الملاحظات دي للتعليم بس، ومش بديل عن المراجع الأساسية ولا عن تقدير الجراح لكل حالة، ومش موجهة للمرضى.</p>
-<div class="notes" id="noteList"></div>
+<p>ملخصات بالإنجليزي لزمايلنا الجراحين والنواب، متقسمة حسب الموضوع: الفحص الإكلينيكي، والكسور والإصابات، وكل قسم متقسم حسب مكان الجسم. اختار القسم اللي محتاجه. الملاحظات دي للتعليم بس، ومش بديل عن المراجع الأساسية ولا عن تقدير الجراح لكل حالة، ومش موجهة للمرضى.</p>
+<div id="noteList"></div>
 </div></section></main>
 <footer class="band dark"><div class="wrap" style="text-align:center">د. محمد الجوهري · استشاري جراحة العظام · <a href="https://www.facebook.com/KalamXel3dm">كلام في العضم</a></div></footer>
-<script>const NOTES=[
- // [file in notes/ (from ortho-library/topics/public), English title, Arabic title, pages, ready]
- ['femoral-neck-fractures-teaching-notes.pdf','Femoral neck fractures','كسور عنق عظمة الفخذ',41,true],
- ['intertrochanteric-fractures-teaching-notes.pdf','Intertrochanteric fractures','الكسور بين المدورين',34,true]
+<script>const NOTE_CATS=[['exam','الفحص الإكلينيكي','Clinical examination'],['trauma','الكسور والإصابات','Trauma']];
+const NOTES=[
+ // [file in notes/, English title, Arabic title, pages, category id, section (body region)]
+ // To add a topic: copy the public PDF into site/notes/ and add one line here. Empty categories and sections stay hidden.
+ ['shoulder-examination-teaching-notes.pdf','Shoulder examination','فحص الكتف',44,'exam','الكتف · Shoulder'],
+ ['femoral-neck-fractures-teaching-notes.pdf','Femoral neck fractures','كسور عنق عظمة الفخذ',41,'trauma','الفخذ والحوض · Hip & femur'],
+ ['intertrochanteric-fractures-teaching-notes.pdf','Intertrochanteric fractures','الكسور بين المدورين',34,'trauma','الفخذ والحوض · Hip & femur'],
+ ['subtrochanteric-and-femoral-shaft-fractures-teaching-notes.pdf','Subtrochanteric and femoral shaft fractures','كسور تحت المدورين وجسم عظمة الفخذ',51,'trauma','الفخذ والحوض · Hip & femur']
 ];
-document.getElementById('noteList').innerHTML=NOTES.map(n=>'<article><b dir="ltr" style="text-align:start">'+n[1]+'</b><span>'+n[2]+'</span><small>PDF · '+n[3]+' صفحة</small>'+(n[4]?'<a class="btn solid" href="notes/'+n[0]+'" download>تحميل</a>':'<span class="btn" aria-disabled="true" style="opacity:.6;cursor:default">قريبًا</span>')+'</article>').join('');</script></body></html>
+(()=>{const box=document.getElementById('noteList');const cats=NOTE_CATS.filter(c=>NOTES.some(n=>n[4]===c[0]));
+const card=n=>'<article><b dir="ltr" style="text-align:start">'+n[1]+'</b><span>'+n[2]+'</span><small>PDF · '+n[3]+' صفحة</small><a class="btn solid" href="notes/'+n[0]+'" download>تحميل</a></article>';
+const show=id=>{const ns=NOTES.filter(n=>n[4]===id);const secs=[...new Set(ns.map(n=>n[5]))];
+ box.querySelector('.ncont').innerHTML=secs.map(s=>'<h3 class="nsec">'+s+'</h3><div class="notes">'+ns.filter(n=>n[5]===s).map(card).join('')+'</div>').join('');
+ box.querySelectorAll('.ntabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.c===id))};
+box.innerHTML='<div class="ntabs" role="tablist">'+cats.map(c=>'<button type="button" role="tab" data-c="'+c[0]+'">'+c[1]+' <small dir="ltr">'+c[2]+'</small></button>').join('')+'</div><div class="ncont"></div>';
+box.querySelector('.ntabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.c)});
+const want=(location.hash.match(/notes-(\w+)/)||[])[1];show(cats.some(c=>c[0]===want)?want:cats[0][0])})();</script></body></html>

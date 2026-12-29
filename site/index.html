@@ -140,6 +140,7 @@ nav a:hover,nav a:focus-visible{background:#ffffff26}
 .cases b{display:block;color:var(--aqua);font-size:13px;font-weight:600}
 .note-sm{color:var(--mute);font-size:14px;margin-top:14px}
 .rxs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:18px;margin-top:20px}.rxs article{background:light-dark(#fff,#0b3443);border-radius:6px;overflow:hidden;box-shadow:0 8px 22px #0002;display:flex;flex-direction:column}.rxs img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;display:block;cursor:zoom-in}.rxs .in{padding:14px 16px;display:flex;flex-direction:column;gap:10px;flex:1}.rxs .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}.rxs .btn{padding:8px 16px;font-size:15px}.rxs .empty{grid-column:1/-1;color:var(--mute)}
+.ntabs{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.ntabs button{font:inherit;font-size:16px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer}.ntabs button small{opacity:.7;font-size:13px}.ntabs button[aria-selected="true"]{background:#0b3443;color:#fff;border-color:#0b3443}.nsec{margin:26px 0 0;font-size:19px}
 .notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-top:20px}.notes article{border:1px solid var(--line);border-radius:6px;padding:20px;display:flex;flex-direction:column;gap:8px}.notes b{font-size:18px}.notes small{color:var(--mute)}.notes .btn{align-self:flex-start;margin-top:auto}
 dialog{border:0;border-radius:6px;padding:12px;max-width:min(92vw,900px);max-height:92vh;background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:#031015d0}
@@ -400,8 +401,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section class="band" id="surgeons"><div class="wrap">
 <span class="eyebrow">للجراحين وأطباء العظام</span>
 <h2>ملاحظات تعليمية للتحميل</h2>
-<p>ملخصات بالإنجليزي لزمايلنا الجراحين والنواب: المريض، والأشعة، والقرار، وخطوات العملية، والمتابعة، وأسئلة مراجعة. الملاحظات دي للتعليم بس، ومش بديل عن المراجع الأساسية ولا عن تقدير الجراح لكل حالة، ومش موجهة للمرضى.</p>
-<div class="notes" id="noteList"></div>
+<p>ملخصات بالإنجليزي لزمايلنا الجراحين والنواب، متقسمة حسب الموضوع: الفحص الإكلينيكي، والكسور والإصابات، وكل قسم متقسم حسب مكان الجسم. اختار القسم اللي محتاجه. الملاحظات دي للتعليم بس، ومش بديل عن المراجع الأساسية ولا عن تقدير الجراح لكل حالة، ومش موجهة للمرضى.</p>
+<div id="noteList"></div>
 </div></section>
 <section class="band soft" id="faq"><div class="wrap">
 <span class="eyebrow">أسئلة</span>
@@ -499,12 +500,23 @@ rxEl.innerHTML=RX.length?RX.map(([f,t],i)=>'<article><a href="img/rx/'+f+'" targ
 rxEl.addEventListener('click',async e=>{const b=e.target.closest('[data-rx]');if(!b)return;const [f,t]=RX[+b.dataset.rx];const url=location.origin+'/img/rx/'+f;
  try{const blob=await (await fetch(url)).blob();const file=new File([blob],f,{type:blob.type});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:t,text:t+' - د. محمد الجوهري\nhttps://kalamxel3dm.com/#rx'});return}}catch(err){if(err&&err.name==='AbortError')return}
  window.open('https://wa.me/?text='+encodeURIComponent(t+' - د. محمد الجوهري '+url),'_blank','noopener')});
+const NOTE_CATS=[['exam','الفحص الإكلينيكي','Clinical examination'],['trauma','الكسور والإصابات','Trauma']];
 const NOTES=[
- // [file in notes/ (from ortho-library/topics/public), English title, Arabic title, pages, ready]
- ['femoral-neck-fractures-teaching-notes.pdf','Femoral neck fractures','كسور عنق عظمة الفخذ',41,true],
- ['intertrochanteric-fractures-teaching-notes.pdf','Intertrochanteric fractures','الكسور بين المدورين',34,true]
+ // [file in notes/, English title, Arabic title, pages, category id, section (body region)]
+ // To add a topic: copy the public PDF into site/notes/ and add one line here. Empty categories and sections stay hidden.
+ ['shoulder-examination-teaching-notes.pdf','Shoulder examination','فحص الكتف',44,'exam','الكتف · Shoulder'],
+ ['femoral-neck-fractures-teaching-notes.pdf','Femoral neck fractures','كسور عنق عظمة الفخذ',41,'trauma','الفخذ والحوض · Hip & femur'],
+ ['intertrochanteric-fractures-teaching-notes.pdf','Intertrochanteric fractures','الكسور بين المدورين',34,'trauma','الفخذ والحوض · Hip & femur'],
+ ['subtrochanteric-and-femoral-shaft-fractures-teaching-notes.pdf','Subtrochanteric and femoral shaft fractures','كسور تحت المدورين وجسم عظمة الفخذ',51,'trauma','الفخذ والحوض · Hip & femur']
 ];
-document.getElementById('noteList').innerHTML=NOTES.map(n=>'<article><b dir="ltr" style="text-align:start">'+n[1]+'</b><span>'+n[2]+'</span><small>PDF · '+n[3]+' صفحة</small>'+(n[4]?'<a class="btn solid" href="notes/'+n[0]+'" download>تحميل</a>':'<span class="btn" aria-disabled="true" style="opacity:.6;cursor:default">قريبًا</span>')+'</article>').join('');
+(()=>{const box=document.getElementById('noteList');const cats=NOTE_CATS.filter(c=>NOTES.some(n=>n[4]===c[0]));
+const card=n=>'<article><b dir="ltr" style="text-align:start">'+n[1]+'</b><span>'+n[2]+'</span><small>PDF · '+n[3]+' صفحة</small><a class="btn solid" href="notes/'+n[0]+'" download>تحميل</a></article>';
+const show=id=>{const ns=NOTES.filter(n=>n[4]===id);const secs=[...new Set(ns.map(n=>n[5]))];
+ box.querySelector('.ncont').innerHTML=secs.map(s=>'<h3 class="nsec">'+s+'</h3><div class="notes">'+ns.filter(n=>n[5]===s).map(card).join('')+'</div>').join('');
+ box.querySelectorAll('.ntabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.c===id))};
+box.innerHTML='<div class="ntabs" role="tablist">'+cats.map(c=>'<button type="button" role="tab" data-c="'+c[0]+'">'+c[1]+' <small dir="ltr">'+c[2]+'</small></button>').join('')+'</div><div class="ncont"></div>';
+box.querySelector('.ntabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.c)});
+const want=(location.hash.match(/notes-(\w+)/)||[])[1];show(cats.some(c=>c[0]===want)?want:cats[0][0])})();
 const TRIP=[
  ['2012','الإسماعيلية','تخرج من طب قناة السويس بتقدير جيد جداً مع مرتبة الشرف.','',['01-mbbch-suez-canal-2012']],
  ['2012','بياويستوك، بولندا','شهر تدريب في قسم العظام والإصابات بالمستشفى الجامعي.','',['15-ifmsa-exchange-poland-2012']],
