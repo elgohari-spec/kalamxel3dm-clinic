@@ -501,8 +501,8 @@ rxEl.addEventListener('click',async e=>{const b=e.target.closest('[data-rx]');if
  window.open('https://wa.me/?text='+encodeURIComponent(t+' - د. محمد الجوهري '+url),'_blank','noopener')});
 const NOTES=[
  // [file in notes/ (from ortho-library/topics/public), English title, Arabic title, pages, ready]
- ['femoral-neck-fractures-teaching-notes.pdf','Femoral neck fractures','كسور عنق عظمة الفخذ',35,true],
- ['intertrochanteric-fractures-teaching-notes.pdf','Intertrochanteric fractures','الكسور بين المدورين',29,true]
+ ['femoral-neck-fractures-teaching-notes.pdf','Femoral neck fractures','كسور عنق عظمة الفخذ',41,true],
+ ['intertrochanteric-fractures-teaching-notes.pdf','Intertrochanteric fractures','الكسور بين المدورين',34,true]
 ];
 document.getElementById('noteList').innerHTML=NOTES.map(n=>'<article><b dir="ltr" style="text-align:start">'+n[1]+'</b><span>'+n[2]+'</span><small>PDF · '+n[3]+' صفحة</small>'+(n[4]?'<a class="btn solid" href="notes/'+n[0]+'" download>تحميل</a>':'<span class="btn" aria-disabled="true" style="opacity:.6;cursor:default">قريبًا</span>')+'</article>').join('');
 const TRIP=[
