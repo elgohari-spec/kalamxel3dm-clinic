@@ -1,7 +1,8 @@
 // Approved fellowship announcements, used by /events#fellowships. Add or change a row only after Dr. Mohamed approves it.
 // After any edit here, raise ?v= on this file in events.html: Cloudflare caches .js for 4 hours.
 // status: open (has a deadline) | roll (no deadline) | soon (not open yet)
-// [status, last day to show ('' = no end), date label, title, host, place, duration, funding, main requirements, official link]
+// [status, last day to show ('' = no end), date label, title, host, place, duration, funding, main requirements, official link,
+//  optional {img: poster name in img/events/, btn: link button text}]
 const FELLOWSHIPS=[
 ['open','2027-03-31','آخر ميعاد 31 مارس 2027','Tohoku University Orthopaedic Visiting Fellowship','Tohoku University','سنداي، اليابان','أسبوعين، بين سبتمبر 2027 ومارس 2028','جزء من تكلفة السفر، لحد 300,000 ين','جراح عظام من أي تخصص. استمارة وسيرة ذاتية وخطاب توصية.','https://www.ortho.med.tohoku.ac.jp/english.php/1000'],
 ['roll','','من غير ميعاد معلن','Assiut Arthroscopy Fellowship','Assiut University','أسيوط، مصر','6 شهور','اسأل المركز','الشروط مش منشورة، تواصل مع المركز.','https://isakos.com/Fellowship/1484'],
@@ -9,6 +10,7 @@ const FELLOWSHIPS=[
 ['roll','','من غير ميعاد معلن','Visiting International Physicians Program (observership)','NYU Langone Orthopedics','نيويورك، أمريكا','بالاتفاق مع المشرف','على حسابك','مشاهدة بس. لازم مشرف من القسم يوافق عليك.','https://med.nyu.edu/departments-institutes/orthopedic-surgery/education/visiting-international-physicians-program'],
 ['roll','','من غير ميعاد معلن','Biportal Endoscopic Spine Observership (UBE)','Orthosud Rachis','مونبلييه، فرنسا','من يوم لـ 15 يوم','من غير رسوم، والسفر والإقامة عليك','مشاهدة بس. تواصل مع المركز لطريقة التقديم.','https://orthosudrachis.fr/fellowship'],
 ['roll','','دبلومة أونلاين، ابدأ في أي وقت','FIFA Diploma in Football Medicine','FIFA','أونلاين','42 موديول، على راحتك','مجانية','للأطباء والعلاج الطبيعي والمهن الصحية. دي دبلومة أونلاين بشهادة إتمام، مش زمالة.','https://inside.fifa.com/health-and-medical/education-awareness/diploma-football-medicine'],
+['roll','2027-01-31','دبلومة مهنية، الدراسة تبدأ يناير 2027','Professional Diploma of Musculoskeletal & Neuromuscular Ultrasonography','AICPD + ESMNS','أونلاين، والعملي في مصر','سنة، كل خميس. 3 محاضرات في الشهر على Zoom من 4 لـ 8 مساءً، وأسبوعين عملي','الرسوم مش معلنة، اسأل المنظم','للأطباء البشريين، والعظام وجراحة اليد من التخصصات المطلوبة. دي دبلومة مهنية، مش زمالة.','https://bit.ly/3KdzPlO',{img:'msk-ultrasound-diploma-2027',btn:'سجل'}],
 ['soon','2027-05-31','التقديم من أبريل لمايو 2027','AO Trauma Short-term International Fellowship 2028','AO Trauma','مراكز AO حول العالم','من 6 لـ 12 أسبوع','منحة صغيرة، والسفر والتأمين عليك','أقل من 45 سنة، عضوية AO Trauma سارية، وكورسين AO الأساسي والمتقدم.','https://www.aofoundation.org/trauma/education/fellowships'],
 ['soon','2027-05-31','التقديم من أبريل لمايو 2027','AO Trauma Visit-the-Expert Fellowship 2028','AO Trauma','مراكز AO حول العالم','من أسبوعين لـ 4 أسابيع','منحة صغيرة، والسفر والتأمين عليك','عضوية AO Trauma سارية، والكورسين، وشغل في مستشفى تعليمي.','https://www.aofoundation.org/trauma/education/fellowships/visit-the-expert-fellowship'],
 ['soon','2027-05-31','التقديم يفتح أبريل 2027','AO Recon Short-term International Fellowship 2028','AO Recon','مراكز AO حول العالم','من 6 لـ 12 أسبوع','منحة صغيرة، والسفر والتأمين عليك','أقل من 45 سنة، والمفاصل الصناعية أساس شغلك.','https://www.aofoundation.org/recon/education/fellowships'],
