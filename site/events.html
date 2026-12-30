@@ -67,7 +67,7 @@ footer{background:#061a23;color:#a9bfc7;font-size:15px;text-align:center;padding
 <div class="end"><p>آخر مراجعة للتفاصيل: 30 ديسمبر 2026.</p><p>التفاصيل منقولة من صفحات المنظمين وإعلاناتهم وممكن تتغير. راجع المنظم قبل ما تسجل أو تسافر.</p><p>الموقع بيعرض الفعاليات والزمالات للمعلومة بس، ومش منظم ليها.</p></div></main>
 <footer><div class="wrap">د. محمد الجوهري · استشاري جراحة العظام · <a href="/">الصفحة الرئيسية</a> · <a href="/notes">ملاحظات الجراحين</a> · <a href="/privacy">الخصوصية</a></div></footer>
 <dialog id="pv" aria-label="بروشور الفعالية"><button type="button">إغلاق</button><img alt=""></dialog>
-<script src="events.js?v=7"></script>
+<script src="events.js?v=8"></script>
 <script src="fellowships.js?v=5"></script>
 <script>{
 const TYPES={conf:'مؤتمر أو ندوة علمية',course:'كورس أو ورشة',web:'ندوة أونلاين'};
@@ -79,7 +79,7 @@ const m=s=>MON[+s.slice(5,7)-1],n=s=>+s.slice(8);
 const span=e=>e[10]?.days?e[10].days:e[0]===e[1]?n(e[0])+'':n(e[0])+' – '+n(e[1]);
 const mons=e=>m(e[0])===m(e[1])?m(e[0]):m(e[0])+' / '+m(e[1]);
 const cal=e=>{const x=new Date(e[1]+'T00:00:00Z');x.setUTCDate(x.getUTCDate()+1);const c=s=>s.replace(/-/g,'');
- const dates=e[10]?.cal?e[10].cal+'&recur='+encodeURIComponent(e[10].recur):e[6]?c(e[0])+'T'+(12+parseInt(e[6]))+'0000/'+c(e[0])+'T'+(13+parseInt(e[6]))+'0000&ctz=Africa/Cairo':c(e[0])+'/'+c(x.toISOString().slice(0,10));
+ const dates=e[10]?.cal?e[10].cal+(e[10].recur?'&recur='+encodeURIComponent(e[10].recur):''):e[6]?c(e[0])+'T'+(12+parseInt(e[6]))+'0000/'+c(e[0])+'T'+(13+parseInt(e[6]))+'0000&ctz=Africa/Cairo':c(e[0])+'/'+c(x.toISOString().slice(0,10));
  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(e[2]+' ('+e[3]+')')+'&dates='+dates+'&location='+encodeURIComponent(e[5]||'Online')+'&details='+encodeURIComponent(e[8])};
 let type='all',place='all';
 const chips=(id,opts,cur,set)=>{$(id).innerHTML=opts.map(o=>'<button type="button" data-v="'+o[0]+'" aria-pressed="'+(o[0]===cur)+'">'+o[1]+'</button>').join('');$(id).onclick=ev=>{const b=ev.target.closest('button');if(b){set(b.dataset.v);draw();$(id).querySelector('[aria-pressed=true]').focus()}}};
