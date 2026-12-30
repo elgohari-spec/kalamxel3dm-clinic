@@ -1,0 +1,9 @@
+[
+  { "name": "EFORT", "ortho": true, "pages": ["https://www.efort.org/events-calendar/categories/efort-webinar/"] },
+  { "name": "EFORT calendar", "ortho": true, "scroll": 15, "pages": ["https://www.efort.org/events-calendar/orthopaedic-event-calendar/"], "next": "[?&]pno=\\d+", "maxPages": 12 },
+  { "name": "AO Trauma", "ortho": true, "pages": ["https://www.aofoundation.org/trauma/education/ao-trauma-course-calendars"], "pdf": "Middle East" },
+  { "name": "Egyptian Orthopaedic Association", "ortho": true, "assumeEgypt": true, "posters": true, "pages": ["https://eoa.org.eg/", "https://eoa.org.eg/upcoming-events/", "https://eoa.org.eg/event/", "https://eoa.org.eg/upcoming-courses/"], "follow": "/eoa-annual/[^/]+/index\\.html|/event/[^/]+/$", "maxFollow": 8 },
+  { "name": "SICOT", "ortho": true, "posters": true, "pages": ["https://www.sicot.org/benefits/events/"] },
+  { "name": "ISAKOS", "ortho": true, "pages": ["https://isakos.com/Webinars"] },
+  { "name": "MedEventsEG (Telegram)", "posters": true, "pages": ["https://t.me/s/MedEventsEG"] }
+]

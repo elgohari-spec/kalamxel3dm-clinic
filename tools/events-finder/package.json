@@ -1,0 +1,15 @@
+{
+  "name": "ortho-events-finder",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "scan": "node scan.mjs"
+  },
+  "dependencies": {
+    "@tesseract.js-data/eng": "^1.0.0",
+    "playwright": "^1.63.0",
+    "sharp": "^0.35.6",
+    "tesseract.js": "^7.0.0"
+  }
+}
