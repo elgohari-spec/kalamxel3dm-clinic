@@ -1,4 +1,5 @@
 // Approved ortho events, used by /events and the home page. Finished events hide themselves.
+// After any edit here, raise ?v= on this file in events.html and index.html: Cloudflare caches .js for 4 hours.
 // Add or change a row only after Dr. Mohamed approves it.
 const AO='https://aof-p-001.sitecorecontenthub.cloud/api/public/content/asset-452f9f80e3084b3983404c08759ed7ef';
 // one row per approved event: start, end, title, organiser, type, city ('' = online), Cairo time, fee, link, link is a registration page
