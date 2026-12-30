@@ -2,6 +2,7 @@
 // Add or change a row only after Dr. Mohamed approves it.
 const AO='https://aof-p-001.sitecorecontenthub.cloud/api/public/content/asset-452f9f80e3084b3983404c08759ed7ef';
 // one row per approved event: start, end, title, organiser, type, city ('' = online), Cairo time, fee, link, link is a registration page
+// optional last item for separate weekly days, or in person + online: {days: text shown, online: 1, cal: Google Calendar dates, recur: rule}
 const EVENTS=[
 ['2027-01-08','2027-01-08','EOA-BEOS Journal Club: Hip','Egyptian Orthopaedic Association + BEOS','web','','9:00 مساءً','مجاني','https://orthoxcel.co.uk/journal-club',1],
 ['2027-02-04','2027-02-05','Orthopaedic Frontiers 2027','Mansoura University, Orthopaedic Surgery Department','conf','رأس البر، شتيجنبرجر','','','',0],
@@ -22,4 +23,5 @@ const EVENTS=[
 ['2027-07-04','2027-07-07','Advanced Principles of Fracture Management','AO Trauma','course','القاهرة','','',AO,0],
 ['2027-07-09','2027-07-11','Master Course: Pelvic and Acetabular Fracture Management','AO Trauma','course','القاهرة','','',AO,0],
 ['2027-07-10','2027-07-12','Master Course: Lower Extremity Approaches','AO Trauma','course','القاهرة','','',AO,0],
-['2027-11-26','2027-11-27','Symposium: Updates in Ankle Injuries','AO Trauma + Egyptian Orthopaedic Association','conf','القاهرة','','',AO,0]];
+['2027-11-26','2027-11-27','Symposium: Updates in Ankle Injuries','AO Trauma + Egyptian Orthopaedic Association','conf','القاهرة','','',AO,0],
+['2027-01-08','2027-01-15','AIMI Advanced Course: Artificial Intelligence, Medical Intelligence','Egyptian Medical Syndicate Training Center (SCOPE)','course','مركز SCOPE بنقابة الأطباء أو أونلاين','من 9:00 صباحًا لـ 3:00 مساءً، لكل الممارسين الصحيين','للمصريين 3,500 جنيه للدفعة الأولى (الأساسي 5,000)، والطلاب 2,000','https://forms.gle/fgrit87LT3w28Lpz8',1,{days:'8 & 15',online:1,cal:'20270108T090000/20270108T150000&ctz=Africa/Cairo',recur:'RRULE:FREQ=WEEKLY;COUNT=2'}]];
