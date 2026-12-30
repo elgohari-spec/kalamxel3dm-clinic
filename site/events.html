@@ -53,7 +53,8 @@ footer{background:#061a23;color:#a9bfc7;font-size:15px;text-align:center;padding
 @media(max-width:700px){.ev.has{grid-template-columns:84px minmax(0,1fr)}.ev.has>div:nth-child(2){grid-row:1/3;grid-column:2}.ev.has .day{grid-row:1;grid-column:1}.pos{grid-row:2;grid-column:1;align-self:start}}
 #pv{margin:auto;padding:0;border:0;border-radius:10px;background:#fff;max-width:min(94vw,760px);max-height:94vh;overflow:auto}#pv::backdrop{background:rgba(6,26,35,.8)}#pv img{display:block;max-width:100%;height:auto;margin:auto}#pv button{border-radius:0;position:sticky;top:0;display:block;width:100%;min-height:46px;border:0;background:var(--petrol);color:#fff;font:600 16px inherit;font-family:inherit;cursor:pointer}
 .fe{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 24px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}.fe h3{font-size:19px;font-weight:600;line-height:1.4;direction:ltr;text-align:right}.fe .when{font-weight:600;color:var(--link);font-size:15px}.fe p{font-size:15px}.fe .act a{min-width:150px}
-@media(max-width:700px){.fe{grid-template-columns:minmax(0,1fr)}.fe .act{grid-column:auto}}
+.fe.has{grid-template-columns:minmax(0,1fr) 92px auto}
+@media(max-width:700px){.fe{grid-template-columns:minmax(0,1fr)}.fe .act{grid-column:auto}.fe.has{grid-template-columns:minmax(0,1fr) 84px}.fe.has .pos{grid-row:1;grid-column:2}.fe.has .act{grid-column:1/-1}}
 .end{padding-block:32px 56px;color:var(--mute);font-size:15px}.end p{max-width:68ch}.end p+p{margin-top:8px}
 </style></head><body>
 <header><div class="wrap"><a class="logo" href="/"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M8 3c-2 0-3 2-2 4l3 4-3 4c-1 2 0 4 2 4s3-2 3-3h4c0 1 1 3 3 3s3-2 2-4l-3-4 3-4c1-2 0-4-2-4s-3 2-3 3h-4c0-1-1-3-3-3z" fill="none" stroke="#fff" stroke-width="1.6"/></svg>كلام في العضم</a><a class="pill" href="/">الصفحة الرئيسية</a></div></header>
@@ -67,7 +68,7 @@ footer{background:#061a23;color:#a9bfc7;font-size:15px;text-align:center;padding
 <footer><div class="wrap">د. محمد الجوهري · استشاري جراحة العظام · <a href="/">الصفحة الرئيسية</a> · <a href="/notes">ملاحظات الجراحين</a> · <a href="/privacy">الخصوصية</a></div></footer>
 <dialog id="pv" aria-label="بروشور الفعالية"><button type="button">إغلاق</button><img alt=""></dialog>
 <script src="events.js?v=6"></script>
-<script src="fellowships.js?v=4"></script>
+<script src="fellowships.js?v=5"></script>
 <script>{
 const TYPES={conf:'مؤتمر أو ندوة علمية',course:'كورس أو ورشة',web:'ندوة أونلاين'};
 const MON=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
@@ -92,8 +93,8 @@ const f=live[0];$('next').innerHTML=f?'<small>أقرب فعالية</small><b>'+
 draw();
 const GROUPS=[['open','مفتوحة دلوقتي، وليها آخر ميعاد'],['roll','مفتوحة من غير ميعاد محدد'],['soon','هتفتح بعدين']];
 const fs=FELLOWSHIPS.filter(x=>!x[1]||x[1]>=today);
-$('fel').innerHTML=GROUPS.map(([k,t])=>{const g=fs.filter(x=>x[0]===k).sort((a,b)=>(a[1]||'9').localeCompare(b[1]||'9'));return g.length?'<h2>'+t+'</h2>'+g.map(x=>'<article class="fe"><div><span class="when">'+esc(x[2])+'</span><h3>'+esc(x[3])+'</h3><p class="meta"><bdi>'+esc(x[4])+'</bdi> · '+esc(x[5])+'</p><p>المدة: '+esc(x[6])+'<br>التمويل: '+esc(x[7])+'<br>أهم الشروط: '+esc(x[8])+'</p></div><div class="act"><a class="go" target="_blank" rel="noopener" href="'+esc(x[9])+'">الصفحة الرسمية</a></div></article>').join(''):''}).join('')||'<p style="padding:32px 0">مفيش زمالات معلنة حاليًا.</p>';
-const pv=$('pv');$('list').addEventListener('click',ev=>{const a=ev.target.closest('.pos');if(!a||ev.ctrlKey||ev.metaKey||!pv.showModal)return;ev.preventDefault();const im=pv.querySelector('img');im.src=a.href;im.alt=a.getAttribute('aria-label');pv.showModal()});
+$('fel').innerHTML=GROUPS.map(([k,t])=>{const g=fs.filter(x=>x[0]===k).sort((a,b)=>(a[1]||'9').localeCompare(b[1]||'9'));return g.length?'<h2>'+t+'</h2>'+g.map(x=>'<article class="fe'+(x[10]?.img?' has':'')+'"><div><span class="when">'+esc(x[2])+'</span><h3>'+esc(x[3])+'</h3><p class="meta"><bdi>'+esc(x[4])+'</bdi> · '+esc(x[5])+'</p><p>المدة: '+esc(x[6])+'<br>التمويل: '+esc(x[7])+'<br>أهم الشروط: '+esc(x[8])+'</p></div>'+(x[10]?.img?'<a class="pos" href="/img/events/'+x[10].img+'.webp" aria-label="بروشور '+esc(x[3])+'"><img loading="lazy" src="/img/events/'+x[10].img+'-s.webp" alt=""><span>البروشور</span></a>':'')+'<div class="act"><a class="go" target="_blank" rel="noopener" href="'+esc(x[9])+'">'+(x[10]?.btn||'الصفحة الرسمية')+'</a></div></article>').join(''):''}).join('')||'<p style="padding:32px 0">مفيش زمالات معلنة حاليًا.</p>';
+const pv=$('pv');for(const id of ['list','fel'])$(id).addEventListener('click',ev=>{const a=ev.target.closest('.pos');if(!a||ev.ctrlKey||ev.metaKey||!pv.showModal)return;ev.preventDefault();const im=pv.querySelector('img');im.src=a.href;im.alt=a.getAttribute('aria-label');pv.showModal()});
 pv.addEventListener('click',ev=>{if(ev.target.tagName!=='IMG')pv.close()});pv.addEventListener('close',()=>pv.querySelector('img').removeAttribute('src'));
 const view=()=>{const F=location.hash==='#fellowships';$('vE').hidden=F;$('vF').hidden=!F;for(const [i,o] of [['tE',!F],['tF',F]])o?$(i).setAttribute('aria-current','page'):$(i).removeAttribute('aria-current')};
 addEventListener('hashchange',view);view();
