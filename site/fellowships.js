@@ -1,4 +1,5 @@
 // Approved fellowship announcements, used by /events#fellowships. Add or change a row only after Dr. Mohamed approves it.
+// After any edit here, raise ?v= on this file in events.html: Cloudflare caches .js for 4 hours.
 // status: open (has a deadline) | roll (no deadline) | soon (not open yet)
 // [status, last day to show ('' = no end), date label, title, host, place, duration, funding, main requirements, official link]
 const FELLOWSHIPS=[
