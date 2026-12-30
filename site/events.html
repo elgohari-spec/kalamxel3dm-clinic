@@ -49,6 +49,9 @@ h2{font-size:26px;font-weight:400;margin-top:36px}
 footer{background:#061a23;color:#a9bfc7;font-size:15px;text-align:center;padding-block:28px}
 .tabs{display:flex;gap:4px 28px;border-bottom:1px solid var(--line);margin-top:20px}.tabs a{padding:12px 2px;font-size:19px;text-decoration:none;color:var(--mute);border-bottom:3px solid transparent;margin-bottom:-1px}.tabs a[aria-current]{color:var(--ink);font-weight:600;border-color:var(--sky1)}
 .bar{border:0;padding-bottom:0}.lead{margin-top:22px;max-width:65ch}
+.ev.has{grid-template-columns:104px minmax(0,1fr) 92px auto}.pos{display:block;text-align:center;font-size:14px;text-decoration:none}.pos img{display:block;width:100%;height:auto;max-height:124px;object-fit:contain;border-radius:6px}.pos span{display:block;margin-top:4px;text-decoration:underline}
+@media(max-width:700px){.ev.has{grid-template-columns:84px minmax(0,1fr)}.ev.has>div:nth-child(2){grid-row:1/3;grid-column:2}.ev.has .day{grid-row:1;grid-column:1}.pos{grid-row:2;grid-column:1;align-self:start}}
+#pv{margin:auto;padding:0;border:0;border-radius:10px;background:#fff;max-width:min(94vw,760px);max-height:94vh;overflow:auto}#pv::backdrop{background:rgba(6,26,35,.8)}#pv img{display:block;max-width:100%;height:auto;margin:auto}#pv button{border-radius:0;position:sticky;top:0;display:block;width:100%;min-height:46px;border:0;background:var(--petrol);color:#fff;font:600 16px inherit;font-family:inherit;cursor:pointer}
 .fe{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 24px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}.fe h3{font-size:19px;font-weight:600;line-height:1.4;direction:ltr;text-align:right}.fe .when{font-weight:600;color:var(--link);font-size:15px}.fe p{font-size:15px}.fe .act a{min-width:150px}
 @media(max-width:700px){.fe{grid-template-columns:minmax(0,1fr)}.fe .act{grid-column:auto}}
 .end{padding-block:32px 56px;color:var(--mute);font-size:15px}.end p{max-width:68ch}.end p+p{margin-top:8px}
@@ -62,7 +65,8 @@ footer{background:#061a23;color:#a9bfc7;font-size:15px;text-align:center;padding
 <div class="join"><div><b>جروب فعاليات العظام على واتساب</b><p>لأطباء العظام: إعلانات المؤتمرات والكورسات أول بأول. الانضمام بموافقة المشرف، ورقمك هيظهر لأعضاء الجروب.</p></div><a href="https://chat.whatsapp.com/336p65hIRcXDCqpthnVypR">انضم للجروب</a></div>
 <div class="end"><p>آخر مراجعة للتفاصيل: 30 ديسمبر 2026.</p><p>التفاصيل منقولة من صفحات المنظمين وإعلاناتهم وممكن تتغير. راجع المنظم قبل ما تسجل أو تسافر.</p><p>الموقع بيعرض الفعاليات والزمالات للمعلومة بس، ومش منظم ليها.</p></div></main>
 <footer><div class="wrap">د. محمد الجوهري · استشاري جراحة العظام · <a href="/">الصفحة الرئيسية</a> · <a href="/notes">ملاحظات الجراحين</a> · <a href="/privacy">الخصوصية</a></div></footer>
-<script src="events.js?v=3"></script>
+<dialog id="pv" aria-label="بروشور الفعالية"><button type="button">إغلاق</button><img alt=""></dialog>
+<script src="events.js?v=4"></script>
 <script src="fellowships.js?v=2"></script>
 <script>{
 const TYPES={conf:'مؤتمر أو ندوة علمية',course:'كورس أو ورشة',web:'ندوة أونلاين'};
@@ -83,12 +87,14 @@ const draw=()=>{
  chips('fPlace',[['all','كل الأماكن'],['eg','في مصر'],['on','أونلاين']],place,v=>place=v);
  const s=live.filter(e=>(type==='all'||e[4]===type)&&(place==='all'||(place==='on'?!e[5]||e[10]?.online:e[5])));let last='';
  $('list').innerHTML=s.map(e=>{const h=m(e[0])+' '+e[0].slice(0,4),head=h===last?'':'<h2>'+h+'</h2>';last=h;
-  return head+'<article class="ev"><div class="day"><b>'+span(e)+'</b><span>'+mons(e)+'</span></div><div><span class="tag">'+TYPES[e[4]]+'</span><h3>'+esc(e[2])+'</h3><p class="meta"><bdi>'+esc(e[3])+'</bdi> · '+(e[5]?e[5]+(e[6]?' · '+e[6]:''):'أونلاين، '+e[6]+' بتوقيت القاهرة')+' · '+(e[7]||'الرسوم: اسأل المنظم')+'</p>'+(e[10]?.note?'<p class="meta">'+esc(e[10].note)+'</p>':'')+'</div><div class="act">'+(e[8]?'<a class="go" target="_blank" rel="noopener" href="'+esc(e[8])+'">'+(e[10]?.btn||(e[9]?'سجل':'صفحة المنظم'))+'</a>':'<span>لينك التسجيل لسه ما اتعلنش</span>')+'<a target="_blank" rel="noopener" href="'+esc(cal(e))+'">ضيف للتقويم</a></div></article>'}).join('')||'<p style="padding:32px 0">مفيش فعاليات قريبة بالاختيار ده.</p>'};
+  return head+'<article class="ev'+(e[10]?.img?' has':'')+'"><div class="day"><b>'+span(e)+'</b><span>'+mons(e)+'</span></div><div><span class="tag">'+TYPES[e[4]]+'</span><h3>'+esc(e[2])+'</h3><p class="meta"><bdi>'+esc(e[3])+'</bdi> · '+(e[5]?e[5]+(e[6]?' · '+e[6]:''):'أونلاين، '+e[6]+' بتوقيت القاهرة')+' · '+(e[7]||'الرسوم: اسأل المنظم')+'</p>'+(e[10]?.note?'<p class="meta">'+esc(e[10].note)+'</p>':'')+(e[10]?.pdf?'<p class="meta"><a target="_blank" rel="noopener" href="'+esc(e[10].pdf)+'">البروشور الكامل PDF</a></p>':'')+'</div>'+(e[10]?.img?'<a class="pos" href="/img/events/'+e[10].img+'.webp" aria-label="بروشور '+esc(e[2])+'"><img loading="lazy" src="/img/events/'+e[10].img+'-s.webp" alt=""><span>البروشور</span></a>':'')+'<div class="act">'+(e[8]?'<a class="go" target="_blank" rel="noopener" href="'+esc(e[8])+'">'+(e[10]?.btn||(e[9]?'سجل':'صفحة المنظم'))+'</a>':'<span>لينك التسجيل لسه ما اتعلنش</span>')+'<a target="_blank" rel="noopener" href="'+esc(cal(e))+'">ضيف للتقويم</a></div></article>'}).join('')||'<p style="padding:32px 0">مفيش فعاليات قريبة بالاختيار ده.</p>'};
 const f=live[0];$('next').innerHTML=f?'<small>أقرب فعالية</small><b>'+span(f)+' '+mons(f)+'</b><span dir="ltr">'+esc(f[2])+'</span><small>'+esc(f[3])+' · '+(f[5]||'أونلاين')+'</small>':'<small>مفيش فعاليات قريبة حاليًا</small>';
 draw();
 const GROUPS=[['open','مفتوحة دلوقتي، وليها آخر ميعاد'],['roll','مفتوحة من غير ميعاد محدد'],['soon','هتفتح بعدين']];
 const fs=FELLOWSHIPS.filter(x=>!x[1]||x[1]>=today);
 $('fel').innerHTML=GROUPS.map(([k,t])=>{const g=fs.filter(x=>x[0]===k).sort((a,b)=>(a[1]||'9').localeCompare(b[1]||'9'));return g.length?'<h2>'+t+'</h2>'+g.map(x=>'<article class="fe"><div><span class="when">'+esc(x[2])+'</span><h3>'+esc(x[3])+'</h3><p class="meta"><bdi>'+esc(x[4])+'</bdi> · '+esc(x[5])+'</p><p>المدة: '+esc(x[6])+'<br>التمويل: '+esc(x[7])+'<br>أهم الشروط: '+esc(x[8])+'</p></div><div class="act"><a class="go" target="_blank" rel="noopener" href="'+esc(x[9])+'">الصفحة الرسمية</a></div></article>').join(''):''}).join('')||'<p style="padding:32px 0">مفيش زمالات معلنة حاليًا.</p>';
+const pv=$('pv');$('list').addEventListener('click',ev=>{const a=ev.target.closest('.pos');if(!a||ev.ctrlKey||ev.metaKey||!pv.showModal)return;ev.preventDefault();const im=pv.querySelector('img');im.src=a.href;im.alt=a.getAttribute('aria-label');pv.showModal()});
+pv.addEventListener('click',ev=>{if(ev.target.tagName!=='IMG')pv.close()});pv.addEventListener('close',()=>pv.querySelector('img').removeAttribute('src'));
 const view=()=>{const F=location.hash==='#fellowships';$('vE').hidden=F;$('vF').hidden=!F;for(const [i,o] of [['tE',!F],['tF',F]])o?$(i).setAttribute('aria-current','page'):$(i).removeAttribute('aria-current')};
 addEventListener('hashchange',view);view();
 }</script></body></html>
