@@ -5,7 +5,7 @@ const AO='https://aof-p-001.sitecorecontenthub.cloud/api/public/content/asset-45
 // one row per approved event: start, end, title, organiser, type, city ('' = online), Cairo time, fee, link, link is a registration page
 // optional last item for separate weekly days, or in person + online: {days: text shown, online: 1, cal: Google Calendar dates, recur: rule}
 // or extra details: {note: second line of text, btn: text of the link button}
-// or a poster: {img: name in img/events/ (name.webp full size, name-s.webp thumbnail), pdf: organiser's brochure link}
+// or a poster: {img: name in img/events/ (name.webp full size, name-s.webp thumbnail), pdf: organiser's brochure link, pdfName: its text}
 const EVENTS=[
 ['2027-01-08','2027-01-08','EOA-BEOS Journal Club: Hip','Egyptian Orthopaedic Association + BEOS','web','','9:00 مساءً','مجاني','https://orthoxcel.co.uk/journal-club',1],
 ['2027-02-04','2027-02-05','Orthopaedic Frontiers 2027','Mansoura University, Orthopaedic Surgery Department','conf','رأس البر، شتيجنبرجر','','','',0,{img:'frontiers-2027'}],
@@ -18,13 +18,13 @@ const EVENTS=[
 ['2027-06-03','2027-06-05','18th Mansoura International Foot & Ankle Course (MIFAC)','Core Events','course','رأس البر','','','',0],
 ['2029-05-22','2029-05-25','ICSES 2029: Congress on Shoulder and Elbow Surgery','International Board of Shoulder and Elbow Societies','conf','القاهرة','','','https://www.icses2029.com/',0,{img:'icses-2029'}],
 ['2027-01-25','2027-01-25','The Future of Spine Surgery is Intelligent','EFORT','web','','8:00 مساءً','مجاني','https://efort.webinargeek.com/20270125',1],
-['2027-01-28','2027-01-28','Advanced Seminar: Periprosthetic Fractures','AO Trauma','conf','القاهرة','','',AO,0],
+['2027-01-28','2027-01-28','Advanced Seminar: Periprosthetic Fractures','AO Trauma','conf','القاهرة','','','https://eduevents.aofoundation.org/evt/s/evt-event/a1oTG00000L12nK',1,{pdf:'https://aofnd.my.salesforce.com/sfc/p/680000028WDN/a/TG000004pQsb/Bai19Qvg9fy.JE8c5WvUsznqbwQrwzTb5lo2_PwYFF8',pdfName:'برنامج الكورس'}],
 ['2027-02-03','2027-02-03','EBOT Exam: Are You Ready for Assessment?','EFORT','web','','8:00 مساءً','مجاني','https://efort.webinargeek.com/20270203',1,{img:'efort-ebot-2027'}],
 ['2027-05-07','2027-05-08','Symposium: Carpal Fractures','AO Trauma + Egyptian Society for Surgery of the Hand','conf','القاهرة','','',AO,0],
-['2027-06-30','2027-07-03','Basic Principles of Fracture Management','AO Trauma','course','القاهرة','','',AO,0],
-['2027-07-02','2027-07-03','Basic Principles of Fracture Management for ORP','AO Trauma','course','القاهرة','','',AO,0],
-['2027-07-04','2027-07-07','Advanced Principles of Fracture Management','AO Trauma','course','القاهرة','','',AO,0],
-['2027-07-09','2027-07-11','Master Course: Pelvic and Acetabular Fracture Management','AO Trauma','course','القاهرة','','',AO,0],
-['2027-07-10','2027-07-12','Master Course: Lower Extremity Approaches','AO Trauma','course','القاهرة','','',AO,0],
+['2027-06-30','2027-07-03','Basic Principles of Fracture Management','AO Trauma','course','القاهرة','','','https://eduevents.aofoundation.org/evt/s/evt-event/a1oTG00000L12mr',1],
+['2027-07-02','2027-07-03','Basic Principles of Fracture Management for ORP','AO Trauma','course','القاهرة','','','https://eduevents.aofoundation.org/evt/s/evt-event/a1oTG00000L12bw',1,{pdf:'https://aofnd.my.salesforce.com/sfc/p/680000028WDN/a/TG000004g97p/902uCm_PE4ITc.R3YFP2a8Qc6Ga7Ga79SbagJDgF_1o',pdfName:'برنامج الكورس'}],
+['2027-07-04','2027-07-07','Advanced Principles of Fracture Management','AO Trauma','course','القاهرة','','','https://eduevents.aofoundation.org/evt/s/evt-event/a1oTG00000L12nj',1,{pdf:'https://aofnd.my.salesforce.com/sfc/p/680000028WDN/a/TG000004j6oX/9eWcTFfRO00DP9ny9Twm2Uht24kI4AiiQt9BQULuhkA',pdfName:'برنامج الكورس'}],
+['2027-07-09','2027-07-11','Master Course: Pelvic and Acetabular Fracture Management','AO Trauma','course','القاهرة','','','https://eduevents.aofoundation.org/evt/s/evt-event/a1oTG00000L12mx',1],
+['2027-07-10','2027-07-12','Master Course: Lower Extremity Approaches','AO Trauma','course','القاهرة','','','https://eduevents.aofoundation.org/evt/s/evt-event/a1oTG00000L11TU',1],
 ['2027-11-26','2027-11-27','Symposium: Updates in Ankle Injuries','AO Trauma + Egyptian Orthopaedic Association','conf','القاهرة','','',AO,0],
 ['2027-01-08','2027-01-15','AIMI Advanced Course: Artificial Intelligence, Medical Intelligence','Egyptian Medical Syndicate Training Center (SCOPE)','course','مركز SCOPE بنقابة الأطباء أو أونلاين','من 9:00 صباحًا لـ 3:00 مساءً، لكل الممارسين الصحيين','للمصريين 3,500 جنيه للدفعة الأولى (الأساسي 5,000)، والطلاب 2,000','https://forms.gle/fgrit87LT3w28Lpz8',1,{days:'8 & 15',online:1,cal:'20270108T090000/20270108T150000&ctz=Africa/Cairo',recur:'RRULE:FREQ=WEEKLY;COUNT=2',img:'aimi-advanced-2027'}]];
