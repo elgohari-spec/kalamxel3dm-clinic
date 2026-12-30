@@ -4,6 +4,7 @@
 const AO='https://aof-p-001.sitecorecontenthub.cloud/api/public/content/asset-452f9f80e3084b3983404c08759ed7ef';
 // one row per approved event: start, end, title, organiser, type, city ('' = online), Cairo time, fee, link, link is a registration page
 // optional last item for separate weekly days, or in person + online: {days: text shown, online: 1, cal: Google Calendar dates, recur: rule}
+// or extra details: {note: second line of text, btn: text of the link button}
 const EVENTS=[
 ['2027-01-08','2027-01-08','EOA-BEOS Journal Club: Hip','Egyptian Orthopaedic Association + BEOS','web','','9:00 مساءً','مجاني','https://orthoxcel.co.uk/journal-club',1],
 ['2027-02-04','2027-02-05','Orthopaedic Frontiers 2027','Mansoura University, Orthopaedic Surgery Department','conf','رأس البر، شتيجنبرجر','','','',0],
@@ -12,7 +13,7 @@ const EVENTS=[
 ['2027-03-18','2027-03-18','Mastering Primary TKA','Dr. Ahmed Soliman Elbanna (course organizer)','course','القاهرة، تريومف بلازا','','مجاني','',0],
 ['2027-03-19','2027-03-20','Cadaveric Course: Hands-On Wrist Arthroscopy','ESSHM','course','القاهرة، معمل جامعة عين شمس','','30,000 جنيه','https://esshm.org/annual-congress/registration/',0],
 ['2027-04-07','2027-04-10','10th Assiut Orthopaedic and Trauma Conference (AOTC)','Pure Spot Events Management','conf','سوما باي، كاريبيان ورلد','','','https://purespot.org/',0],
-['2027-04-14','2027-04-17','Kasr Al Ainy International Foot & Ankle Course (KAFA27)','Kasr Al Ainy, Core Events','course','القاهرة، سوفيتيل داون تاون النيل','','الكورس الدولي 700 دولار + ضريبة (حجز مبكر قبل 15 يناير)','https://kafa-2027-abstract.pages.dev/',0],
+['2027-04-14','2027-04-17','Kasr Al Ainy International Foot & Ankle Course (KAFA27)','Kasr Al Ainy, Core Events','course','القاهرة، سوفيتيل داون تاون النيل','','الكورس الدولي 700 دولار + 14% ضريبة (حجز مبكر قبل 15 يناير)','https://kafa-2027-abstract.pages.dev/',0,{note:'4 أيام: كسور مؤخرة القدم، إصابات ملاعب القدم والكاحل، الفحص الإكلينيكي، جراحات مباشرة. آخر ميعاد لتقديم الأبحاث 10 مارس 2027. للتسجيل: Sales@core-event.net',btn:'قدم بحثك'}],
 ['2027-06-03','2027-06-05','18th Mansoura International Foot & Ankle Course (MIFAC)','Core Events','course','رأس البر','','','',0],
 ['2029-05-22','2029-05-25','ICSES 2029: Congress on Shoulder and Elbow Surgery','International Board of Shoulder and Elbow Societies','conf','القاهرة','','','https://www.icses2029.com/',0],
 ['2027-01-25','2027-01-25','The Future of Spine Surgery is Intelligent','EFORT','web','','8:00 مساءً','مجاني','https://efort.webinargeek.com/20270125',1],
