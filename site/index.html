@@ -535,7 +535,8 @@ const NOTES=[
  ['shoulder-examination-teaching-notes.pdf','Shoulder examination','فحص الكتف',44,'exam','shoulder'],
  ['femoral-neck-fractures-teaching-notes.pdf','Femoral neck fractures','كسور عنق عظمة الفخذ',41,'trauma','hip'],
  ['intertrochanteric-fractures-teaching-notes.pdf','Intertrochanteric fractures','الكسور بين المدورين',34,'trauma','hip'],
- ['subtrochanteric-and-femoral-shaft-fractures-teaching-notes.pdf','Subtrochanteric and femoral shaft fractures','كسور تحت المدورين وجسم عظمة الفخذ',51,'trauma','hip']
+ ['subtrochanteric-and-femoral-shaft-fractures-teaching-notes.pdf','Subtrochanteric and femoral shaft fractures','كسور تحت المدورين وجسم عظمة الفخذ',51,'trauma','hip'],
+ ['fifth-metacarpal-neck-fracture-teaching-notes.pdf','Fifth metacarpal neck fracture (boxer\'s fracture)','كسر عنق المشطية الخامسة (كسر الملاكم)',41,'trauma','hand']
 ];
 (()=>{const box=document.getElementById('noteList');const rg=n=>[].concat(n[5]);const cats=NOTE_CATS.filter(c=>NOTES.some(n=>n[4]===c[0]));let cur=null,reg='all';
 const card=n=>'<article><b dir="ltr" style="text-align:start">'+n[1]+'</b><span>'+n[2]+'</span><small>PDF · '+n[3]+' صفحة</small><a class="btn solid" href="notes/'+n[0]+'" download>تحميل</a></article>';
