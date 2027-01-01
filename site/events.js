@@ -8,7 +8,8 @@ const AO='https://aof-p-001.sitecorecontenthub.cloud/api/public/content/asset-45
 // or a poster: {img: name in img/events/ (name.webp full size, name-s.webp thumbnail), pdf: organiser's brochure link, pdfName: its text}
 const EVENTS=[
 ['2027-01-08','2027-01-08','EOA-BEOS Journal Club: Hip','Egyptian Orthopaedic Association + BEOS','web','','9:00 مساءً','مجاني','https://orthoxcel.co.uk/journal-club',1],
-['2027-02-04','2027-02-05','Orthopaedic Frontiers 2027','Mansoura University, Orthopaedic Surgery Department','conf','رأس البر، شتيجنبرجر','','','',0,{img:'frontiers-2027'}],
+['2027-02-02','2027-02-02','Orthopaedic Frontiers 2027: Scientific Day','Mansoura University, Orthopaedic Surgery Department','conf','المنصورة، قاعة المؤتمرات بمستشفى جامعة المنصورة','','','',0,{img:'frontiers-day-2027'}],
+['2027-02-04','2027-02-05','Orthopaedic Frontiers 2027','Mansoura University, Orthopaedic Surgery Department','conf','رأس البر، شتيجنبرجر','','','',0,{img:'frontiers-2027',note:'القسم أعلن كمان عن يوم علمي 2 فبراير في المنصورة. اتأكد من المنظم إن ميعاد رأس البر لسه قائم قبل ما تسافر.'}],
 ['2027-03-17','2027-03-18','20th ESSHM International Conference','Egyptian Society for Surgery of the Hand and Microsurgery','conf','القاهرة، هيلتون جراند نايل','','من 6,000 جنيه (حجز مبكر)','https://esshm.org/annual-congress/registration/',0,{img:'esshm-2027',pdf:'https://esshm.org/wp-content/uploads/2026/10/ESSHM-2027-Conference-Brochure.pdf'}],
 ['2027-03-17','2027-03-20','Cairo Deformity Course','Egyptian Orthopaedic Association','course','القاهرة، فندق البارون','','','https://cairodeformitycourse.com/',0,{img:'cairo-deformity-2027'}],
 ['2027-03-18','2027-03-18','Mastering Primary TKA','Dr. Ahmed Soliman Elbanna (course organizer)','course','القاهرة، تريومف بلازا','','مجاني','',0,{img:'primary-tka-2027'}],
